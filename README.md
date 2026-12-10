@@ -18,5 +18,3 @@ https://github.com/<ваш-ник>/project/wiki
 - `data/` — данные о визовых режимах стран;
 - `src/` — исходный код сайта;
 - `LICENSE` — лицензия MIT.
-
-six seven
