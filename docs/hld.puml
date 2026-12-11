@@ -1,0 +1,28 @@
+@startuml
+title HLD: сайт-справочник визовых статусов
+
+actor "Пользователь\n(путешественник)" as User
+actor "Мейнтейнер\n(администратор)" as Admin
+
+rectangle "Браузер пользователя" {
+  component "Frontend\n(HTML / CSS / JS)" as FE
+}
+
+rectangle "GitHub" {
+  component "GitHub Pages\n(хостинг, HTTPS)" as Pages
+  database "Данные о визах\n(visa-data.json)" as DB
+  component "Git-репозиторий\n(код, Issues, Wiki)" as Repo
+}
+
+cloud "Официальные источники\n(МИД, посольства,\nвизовые центры)" as Ext
+
+User --> FE : выбирает страны,\nсмотрит статус
+FE --> Pages : загрузка страниц\nи данных (HTTPS)
+Pages --> DB : читает
+Admin --> Repo : коммиты / Pull Request
+Repo --> Pages : публикация\nпосле merge
+Repo --> DB : хранит версию данных
+Admin ..> Ext : сверяет данные
+FE ..> Ext : ссылки «Официальный источник»
+
+@enduml
