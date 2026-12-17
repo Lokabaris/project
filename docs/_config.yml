@@ -1,0 +1,7 @@
+title: Визовый справочник
+description: Пользовательская документация визового справочника
+lang: ru
+
+exclude:
+  - hld.png
+  - hld.puml
