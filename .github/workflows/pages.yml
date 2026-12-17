@@ -1,4 +1,4 @@
-name: Deploy docs to GitHub Pages
+name: Deploy Visa Guide to GitHub Pages
 
 on:
   push:
@@ -19,12 +19,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/configure-pages@v5
-      - name: Build with Jekyll
+
+      - name: Build documentation with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./docs
           destination: ./_site
+
+      - name: Build Visa Guide application
+        run: |
+          mkdir -p _site/app/data
+          cp index.html _site/app/
+          cp style.css _site/app/
+          cp script.js _site/app/
+          cp data/visa-data.json _site/app/data/
+
+      - name: Verify application files
+        run: |
+          test -s _site/index.html
+          test -s _site/app/index.html
+          test -s _site/app/style.css
+          test -s _site/app/script.js
+          test -s _site/app/data/visa-data.json
+
       - uses: actions/upload-pages-artifact@v3
 
   deploy:
