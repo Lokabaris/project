@@ -102,6 +102,9 @@ function updateResult() {
     badge.textContent = status.text;
 
     result.appendChild(badge);
+
+    // Отображаем условия получения визы
+    showVisaConditions(rule);
 }
 
 // Отслеживаем изменение выбранных стран
@@ -110,3 +113,48 @@ destination.addEventListener("change", updateResult);
 
 // Загружаем страны при открытии страницы
 loadCountries();
+
+// Отображение условий получения визы и источника
+function showVisaConditions(rule) {
+    // Статусы, при которых требуется оформление визы
+    const requiredStatuses = [
+        "visa_required",
+        "evisa",
+        "visa_on_arrival"
+    ];
+
+    // Проверяем наличие правила и необходимость визы
+    if (!rule || !requiredStatuses.includes(rule.status)) {
+        return;
+    }
+
+    // Создаём блок условий
+    const container = document.createElement("div");
+    container.className = "visa-conditions";
+
+    // Заголовок блока
+    const title = document.createElement("h3");
+    title.textContent = "Условия получения визы";
+    container.appendChild(title);
+
+    // Получаем условия из JSON
+    const description = document.createElement("p");
+    description.textContent = rule.conditions;
+    container.appendChild(description);
+
+    // Создаём ссылку на официальный источник
+    if (rule.source && rule.source.startsWith("https://")) {
+        const link = document.createElement("a");
+
+        link.href = rule.source;
+        link.textContent = "Официальный источник ↗";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "source-link";
+
+        container.appendChild(link);
+    }
+
+    // Добавляем блок в результат
+    result.appendChild(container);
+}
