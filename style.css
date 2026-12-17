@@ -7,3 +7,39 @@ main { max-width: 720px; margin: 24px auto; padding: 0 16px; }
 .selector label { flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; }
 select { padding: 10px; font-size: 16px; }
 .result { margin-top: 24px; padding: 16px; background: #fff; border-radius: 8px; }
+/* Цветовые метки визовых статусов */
+.status {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Виза не требуется */
+.green {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+/* Требуется оформление визы */
+.yellow {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+/* Въезд запрещён */
+.red {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* Нет подтверждённых данных */
+.gray {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
