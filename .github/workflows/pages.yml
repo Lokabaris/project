@@ -26,11 +26,12 @@ jobs:
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./docs
-          destination: ./_site
+          destination: ./_docs_site
 
       - name: Build Visa Guide application
         run: |
           mkdir -p _site/app/data
+          cp -R _docs_site/. _site/
           cp index.html _site/app/
           cp style.css _site/app/
           cp script.js _site/app/
