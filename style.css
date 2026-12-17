@@ -43,3 +43,43 @@ select { padding: 10px; font-size: 16px; }
     color: #374151;
     border: 1px solid #d1d5db;
 }
+
+/* Блок условий получения визы */
+.visa-conditions {
+    margin-top: 16px;
+    padding: 16px;
+    background-color: #eff6ff;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 8px;
+}
+
+/* Заголовок условий */
+.visa-conditions h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #1e3a8a;
+}
+
+/* Текст условий */
+.visa-conditions p {
+    margin: 0 0 14px;
+    line-height: 1.6;
+    color: #334155;
+}
+
+/* Ссылка на официальный источник */
+.source-link {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #1d4ed8;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+/* Изменение цвета при наведении */
+.source-link:hover {
+    background-color: #1e40af;
+}
