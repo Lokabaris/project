@@ -29,7 +29,7 @@ const visaStatuses = {
         color: "red"
     },
     unknown: {
-        text: "Нет подтверждённых данных для выбранного направления",
+        text: "Нет подтверждённых данных для выбранного направления. Рекомендуем уточнить визовые требования на официальном сайте МИД или посольства страны назначения.",
         color: "gray"
     }
 };
@@ -116,33 +116,47 @@ loadCountries();
 
 // Отображение условий получения визы и источника
 function showVisaConditions(rule) {
-    // Статусы, при которых требуется оформление визы
-    const requiredStatuses = [
-        "visa_required",
-        "evisa",
-        "visa_on_arrival"
-    ];
-
-    // Проверяем наличие правила и необходимость визы
-    if (!rule || !requiredStatuses.includes(rule.status)) {
+    // Проверяем наличие визового правила
+    if (!rule || rule.status === "unknown") {
         return;
     }
 
-    // Создаём блок условий
+    // Заголовки для различных визовых статусов
+    const titles = {
+        visa_free: "Условия безвизового пребывания",
+        visa_required: "Условия получения визы",
+        evisa: "Условия получения электронной визы",
+        visa_on_arrival: "Условия получения визы по прибытии",
+        entry_prohibited: "Причина ограничения въезда"
+    };
+
+    // Проверяем поддержку статуса
+    if (!Object.hasOwn(titles, rule.status)) {
+        return;
+    }
+
+    // Не создаём пустой блок
+    if (!rule.conditions && !rule.source) {
+        return;
+    }
+
+    // Создаём информационный блок
     const container = document.createElement("div");
     container.className = "visa-conditions";
 
-    // Заголовок блока
+    // Устанавливаем заголовок
     const title = document.createElement("h3");
-    title.textContent = "Условия получения визы";
+    title.textContent = titles[rule.status];
     container.appendChild(title);
 
-    // Получаем условия из JSON
-    const description = document.createElement("p");
-    description.textContent = rule.conditions;
-    container.appendChild(description);
+    // Выводим условия при их наличии
+    if (rule.conditions) {
+        const description = document.createElement("p");
+        description.textContent = rule.conditions;
+        container.appendChild(description);
+    }
 
-    // Создаём ссылку на официальный источник
+    // Добавляем ссылку на официальный источник
     if (rule.source && rule.source.startsWith("https://")) {
         const link = document.createElement("a");
 
@@ -155,6 +169,6 @@ function showVisaConditions(rule) {
         container.appendChild(link);
     }
 
-    // Добавляем блок в результат
+    // Добавляем информационный блок на страницу
     result.appendChild(container);
 }
