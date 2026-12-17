@@ -1,17 +1,104 @@
-* { box-sizing: border-box; }
-body { font-family: system-ui, sans-serif; margin: 0; color: #222; background: #f5f6f8; }
-header, footer { padding: 16px; text-align: center; background: #1d4ed8; color: #fff; }
-footer { font-size: 14px; }
-main { max-width: 720px; margin: 24px auto; padding: 0 16px; }
-.selector { display: flex; flex-wrap: wrap; gap: 16px; }
-.selector label { flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; }
-select { padding: 10px; font-size: 16px; }
-.result { margin-top: 24px; padding: 16px; background: #fff; border-radius: 8px; }
-/* Цветовые метки визовых статусов */
-.status {
-    margin-top: 12px;
-    padding: 12px 16px;
+/* Общие настройки */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Шапка сайта */
+header {
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 32px 16px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* Основная область */
+main {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    flex: 1;
+}
+
+/* Карточка выбора стран */
+.selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    background-color: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+}
+
+/* Подписи полей */
+.selector label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Выпадающие списки */
+select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #1e293b;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select:hover {
+    border-color: #2563eb;
+}
+
+select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Карточка результата */
+.result {
+    margin-top: 24px;
+    padding: 28px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+/* Цветовые метки статусов */
+.status {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
     font-weight: 600;
     text-align: center;
 }
@@ -23,7 +110,7 @@ select { padding: 10px; font-size: 16px; }
     border: 1px solid #86efac;
 }
 
-/* Требуется оформление визы */
+/* Требуется виза */
 .yellow {
     background-color: #fef3c7;
     color: #92400e;
@@ -37,32 +124,31 @@ select { padding: 10px; font-size: 16px; }
     border: 1px solid #fca5a5;
 }
 
-/* Нет подтверждённых данных */
+/* Нет данных */
 .gray {
     background-color: #f3f4f6;
     color: #374151;
     border: 1px solid #d1d5db;
 }
 
-/* Блок условий получения визы */
+/* Условия получения визы */
 .visa-conditions {
     margin-top: 16px;
-    padding: 16px;
+    padding: 20px;
     background-color: #eff6ff;
     border-left: 4px solid #1d4ed8;
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
-/* Заголовок условий */
 .visa-conditions h3 {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     font-size: 18px;
     color: #1e3a8a;
 }
 
-/* Текст условий */
 .visa-conditions p {
-    margin: 0 0 14px;
+    margin: 0 0 16px;
+    font-size: 16px;
     line-height: 1.6;
     color: #334155;
 }
@@ -70,16 +156,128 @@ select { padding: 10px; font-size: 16px; }
 /* Ссылка на официальный источник */
 .source-link {
     display: inline-block;
-    padding: 10px 16px;
+    max-width: 100%;
+    padding: 12px 18px;
     background-color: #1d4ed8;
     color: white;
     text-decoration: none;
-    border-radius: 6px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 16px;
     font-weight: 500;
     transition: background-color 0.2s;
 }
 
-/* Изменение цвета при наведении */
 .source-link:hover {
     background-color: #1e40af;
+}
+
+.source-link:focus-visible {
+    outline: 3px solid #1e40af;
+    outline-offset: 3px;
+}
+
+/* Подвал сайта */
+footer {
+    background-color: #1e40af;
+    color: white;
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Адаптация под планшеты */
+@media (max-width: 900px) {
+    header {
+        padding: 26px 16px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        padding: 28px 20px;
+    }
+
+    .selector {
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .result {
+        padding: 20px;
+    }
+}
+
+/* Адаптация под телефоны */
+@media (max-width: 640px) {
+    header {
+        padding: 22px 12px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .selector {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .selector label {
+        font-size: 15px;
+    }
+
+    select {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .result {
+        margin-top: 16px;
+        padding: 16px;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    .status {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .visa-conditions {
+        padding: 14px;
+    }
+
+    .visa-conditions h3 {
+        font-size: 17px;
+    }
+
+    .visa-conditions p {
+        font-size: 15px;
+    }
+
+    .source-link {
+        display: block;
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 15px;
+    }
+
+    footer {
+        padding: 16px 12px;
+        font-size: 13px;
+    }
 }
